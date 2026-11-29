@@ -50,12 +50,18 @@ function daySection(isoDate, events) {
   const body = events.length
     ? `      <ol class="events">\n${events.map(eventHtml).join('\n')}\n      </ol>`
     : '      <p class="empty">No events found for this day.</p>';
-  return `    <section class="day" aria-labelledby="${id}">
+  return `    <section class="day" id="${id}-panel" data-day="${id}" role="tabpanel" aria-labelledby="${id}">
       <div class="day-head">
         <h2 id="${id}">${weekday}</h2><span class="date">${date}</span><span class="count">${plural(events.length, 'event')}</span>
       </div>
 ${body}
     </section>`;
+}
+
+function dayTab(isoDate, n, selected) {
+  const { weekday, date } = dayLabels(isoDate);
+  const id = weekday.toLowerCase();
+  return `<button class="tab" role="tab" id="tab-${id}" data-day="${id}" aria-controls="${id}-panel" aria-selected="${selected}" tabindex="${selected ? 0 : -1}">${weekday} <span class="d">${date}</span> <span class="n">${n}</span></button>`;
 }
 
 function sourceDomains(events) {
@@ -69,6 +75,8 @@ export function renderPage({ weekend, events, updated }) {
     `<button class="chip" data-filter="${filter}" aria-pressed="${pressed}">${label} <span class="n">${n}</span></button>`;
   const range = weekendRangeLabel(weekend);
   const sources = sourceDomains(events);
+  const sat = events.filter((ev) => ev.date === weekend.saturday);
+  const sun = events.filter((ev) => ev.date === weekend.sunday);
 
   return `<!doctype html>
 <html lang="en">
@@ -99,18 +107,24 @@ ${CSS}</style>
 </header>
 
 <div class="wrap">
-  <nav class="filters" aria-label="Filter events">
-    ${chip('all', 'All', events.length, true)}
-    ${chip('family', 'Family', count('family'))}
-    ${chip('beats', 'Daytime electronic', count('beats'))}
-    ${count('more') ? chip('more', 'Other highlights', count('more')) : ''}
-    ${chip('free', 'Free', count('free'))}
-  </nav>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Day" hidden>
+      ${dayTab(weekend.saturday, sat.length, true)}
+      ${dayTab(weekend.sunday, sun.length, false)}
+    </div>
+    <nav class="filters" aria-label="Filter events">
+      ${chip('all', 'All', events.length, true)}
+      ${chip('family', 'Family', count('family'))}
+      ${chip('beats', 'Daytime electronic', count('beats'))}
+      ${count('more') ? chip('more', 'Other highlights', count('more')) : ''}
+      ${chip('free', 'Free', count('free'))}
+    </nav>
+  </div>
 
   <main>
-${daySection(weekend.saturday, events.filter((ev) => ev.date === weekend.saturday))}
+${daySection(weekend.saturday, sat)}
 
-${daySection(weekend.sunday, events.filter((ev) => ev.date === weekend.sunday))}
+${daySection(weekend.sunday, sun)}
   </main>
 
   <footer>

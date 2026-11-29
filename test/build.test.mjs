@@ -55,3 +55,15 @@ test('highlight events get their own tag and filter chip', () => {
   const plain = renderPage({ weekend: fixture.weekend, events: cleanEvents(structuredClone(fixture.events), fixture.weekend), updated: 'x' });
   assert.ok(!plain.includes('data-filter="more"'));
 });
+
+test('renderPage adds a Saturday/Sunday tab for each day panel', () => {
+  const events = cleanEvents(structuredClone(fixture.events), fixture.weekend);
+  const html = renderPage({ weekend: fixture.weekend, events, updated: 'x' });
+  for (const day of ['saturday', 'sunday']) {
+    assert.ok(html.includes(`id="tab-${day}"`));
+    assert.ok(html.includes(`aria-controls="${day}-panel"`));
+    assert.ok(html.includes(`id="${day}-panel"`));
+  }
+  const sat = events.filter((e) => e.date === fixture.weekend.saturday).length;
+  assert.match(html, new RegExp(`id="tab-saturday"[^>]*>Saturday <span class="d">[^<]+</span> <span class="n">${sat}</span>`));
+});

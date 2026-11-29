@@ -6,7 +6,7 @@ name: Publish weekend guide
 on:
   push:
     branches: [main]
-    paths: [data/events.json]
+    paths: [data/events.json, src/**, .github/workflows/weekend.yml]
   workflow_dispatch:
 
 permissions:

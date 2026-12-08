@@ -42,6 +42,8 @@ export function weekendRangeLabel({ saturday, sunday }) {
   };
   const a = parts(saturday);
   const b = parts(sunday);
+  // A one-off single-day guide stores the same date as saturday and sunday.
+  if (saturday === sunday) return `${a.wd} ${a.day} ${a.month} ${a.year}`;
   const start = a.month === b.month ? `${a.wd} ${a.day}` : `${a.wd} ${a.day} ${a.month}`;
   return `${start} – ${b.wd} ${b.day} ${b.month} ${b.year}`;
 }

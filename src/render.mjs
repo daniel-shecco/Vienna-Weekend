@@ -75,8 +75,10 @@ export function renderPage({ weekend, events, updated }) {
     `<button class="chip" data-filter="${filter}" aria-pressed="${pressed}">${label} <span class="n">${n}</span></button>`;
   const range = weekendRangeLabel(weekend);
   const sources = sourceDomains(events);
+  const single = weekend.saturday === weekend.sunday;
   const sat = events.filter((ev) => ev.date === weekend.saturday);
-  const sun = events.filter((ev) => ev.date === weekend.sunday);
+  const sun = single ? [] : events.filter((ev) => ev.date === weekend.sunday);
+  const heading = single ? `${dayLabels(weekend.saturday).weekday} in Vienna` : 'This weekend in Vienna';
 
   return `<!doctype html>
 <html lang="en">
@@ -96,8 +98,8 @@ ${CSS}</style>
 <header class="hero">
   <div class="wrap">
     <span class="kicker">Vienna Weekend Guide</span>
-    <h1>This weekend in Vienna</h1>
-    <p class="sub">Family-friendly things to do, plus daytime techno and electronic parties. Sorted by day and start time.</p>
+    <h1>${esc(heading)}</h1>
+    <p class="sub">Family-friendly things to do, plus daytime techno and electronic parties. Sorted by ${single ? '' : 'day and '}start time.</p>
     <div class="meta">
       <span><strong>${esc(range)}</strong></span>
       <span>${plural(events.length, 'event')}</span>
@@ -108,10 +110,11 @@ ${CSS}</style>
 
 <div class="wrap">
   <div class="bar">
-    <div class="tabs" role="tablist" aria-label="Day" hidden>
+${single ? '' : `    <div class="tabs" role="tablist" aria-label="Day" hidden>
       ${dayTab(weekend.saturday, sat.length, true)}
       ${dayTab(weekend.sunday, sun.length, false)}
     </div>
+`}
     <nav class="filters" aria-label="Filter events">
       ${chip('all', 'All', events.length, true)}
       ${chip('family', 'Family', count('family'))}
@@ -123,8 +126,8 @@ ${CSS}</style>
 
   <main>
 ${daySection(weekend.saturday, sat)}
-
-${daySection(weekend.sunday, sun)}
+${single ? '' : `
+${daySection(weekend.sunday, sun)}`}
   </main>
 
   <footer>

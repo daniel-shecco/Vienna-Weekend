@@ -67,3 +67,13 @@ test('renderPage adds a Saturday/Sunday tab for each day panel', () => {
   const sat = events.filter((e) => e.date === fixture.weekend.saturday).length;
   assert.match(html, new RegExp(`id="tab-saturday"[^>]*>Saturday <span class="d">[^<]+</span> <span class="n">${sat}</span>`));
 });
+
+test('a one-day guide (same saturday and sunday) shows one day and no tabs', () => {
+  const day = fixture.weekend.saturday;
+  const events = cleanEvents(structuredClone(fixture.events), { saturday: day, sunday: day });
+  const html = renderPage({ weekend: { saturday: day, sunday: day }, events, updated: 'x' });
+  assert.ok(!html.includes('role="tablist"'));
+  assert.equal((html.match(/<section class="day"/g) ?? []).length, 1);
+  assert.ok(html.includes('Saturday in Vienna'));
+  assert.ok(html.includes('Sat 3 October 2026'));
+});

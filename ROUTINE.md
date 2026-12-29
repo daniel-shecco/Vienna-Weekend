@@ -146,6 +146,12 @@ Kids' workshops (robotics, coding, woodwork, crafts, science/experiments,
 3D printing, electronics, baking, art; search "Kinderworkshop Wien <date>",
 "Robotik Workshop Kinder Wien", "Holzwerkstatt Kinder Wien",
 "Programmieren Kinder Workshop Wien", "Experimente Kinder Wien" too)
+- wienxtra.at event pages (wienxtra.at/event/<id>, incl. the Spielebox in
+  Albertgasse and the Ferienspiel partners such as Leopold Museum and mumok)
+- Falter kids' search: open every item whose title or info says Workshop,
+  Atelier, Werkstatt, Bastel-, Familienworkshop and read the age on its page
+- mumok.at/kalender, leopoldmuseum.org, khm.at, belvedere.at, mak.at,
+  albertina.at, dommuseum.at, hdgoe.at (family workshops)
 - technischesmuseum.at (robotics and tech workshops), viennaopenlab.at
   (lab courses for families), hauptbuecherei / büchereien.wien.at (makerspace,
   coding), happylab.at (makerspace kids' courses), wienxtra.at (kids' workshops)

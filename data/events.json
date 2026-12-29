@@ -4,7 +4,7 @@
     "sunday": "2026-12-29"
   },
   "status": "done",
-  "updated": "Tue 29 Dec, 06:42",
+  "updated": "Tue 29 Dec, 09:20",
   "events": [
     {
       "date": "2026-12-29",
@@ -453,6 +453,34 @@
       "venue": "Riesenradplatz, Prater",
       "description": "Winter market by the Giant Ferris Wheel with kids' rides, open until 6 Jan.",
       "url": "https://www.wien.info/en/now-on/christmas/christmas-markets-342664"
+    },
+    {
+      "title": "Winter-Spielenachmittag (board games afternoon)",
+      "date": "2026-12-29",
+      "start_time": "14:00",
+      "end_time": "18:00",
+      "venue": "WIENXTRA-Spielebox, Albertgasse 35 (courtyard, 2nd floor)",
+      "district": "8th district, Josefstadt",
+      "description": "Drop-in board-games afternoon for the whole family; kids come with an adult. No booking needed.",
+      "category": "family",
+      "age_range": "Ages 3–13",
+      "price": "Free",
+      "is_free": true,
+      "url": "https://wienxtra.at/event/8640/"
+    },
+    {
+      "title": "Technik macht Ferien: Bewegung (workshop)",
+      "date": "2026-12-29",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "venue": "Technisches Museum Wien, Mariahilfer Straße 212",
+      "district": "14th district, Penzing",
+      "description": "Holiday workshop about movement for small kids, also at 14:00; under-8s come with an adult.",
+      "category": "family",
+      "age_range": "Ages 4–7",
+      "price": "Sold out",
+      "is_free": false,
+      "url": "https://www.technischesmuseum.at/event/technik_macht_ferien"
     }
   ]
 }

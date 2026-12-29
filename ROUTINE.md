@@ -178,11 +178,13 @@ weekend events; ordinary opening hours and permanent exhibitions don't count)
   vhs.at/de/e/planetarium/veranstaltungen): add its kids' and family shows
   (e.g. "Elsa und der große Bär", "Polaris", "Die Sternenmachmaschine",
   "Mission Weltall", "Space4Kids"); skip the evening shows for adults.
-  vhs.at blocks WebFetch (Cloudflare, 403), so read the schedule with
-  WebSearch, e.g. "Planetarium Wien Programm <Samstag-Datum>" and
-  "... <Sonntag-Datum>", and only use show times that come from the vhs.at
-  listing. Link each show to https://www.vhs.at/de/e/planetarium/veranstaltungen
-  (or the show's own vhs.at page if the search gives one). Venue: Planetarium
+  vhs.at blocks WebFetch (Cloudflare, 403), so take show times from the
+  Planetarium's Falter event pages (falter.at kids' search lists every
+  Planetarium show; open each event page and confirm date, time and age),
+  from vhs.at search snippets, or from wien.info. Always include the
+  Planetarium's kids' shows that start before 19:00. Link each show to its
+  Falter event page or to https://www.vhs.at/de/e/planetarium/veranstaltungen.
+  Venue: Planetarium
   Wien, Oswald-Thomas-Platz 1, 2nd district, Leopoldstadt (Prater).
 
 Street festivals and flea markets (search in German: Straßenfest,
@@ -241,6 +243,17 @@ Rules:
   the price). Events starting at 19:00 or later are left out, except
   daytime events that simply run past 19:00.
 - Spend as long as the research needs; note any source that failed.
+- **Retry failed sources.** At the end of the research, try every source
+  that failed earlier in the run once more (a 503 or timeout often works
+  on the second try). If it still fails, use a fallback before giving up:
+  - Lilarum, Haus der Musik, Märchenbühne, Kasperl (Urania): their shows
+    are on Falter event pages and kinderkalender.at detail pages.
+  - wien.gv.at: WebSearch "wien.gv.at Veranstaltungen <date>" and confirm
+    on wien.info or the organiser's page.
+  - Stadtsaal, MuTh, Konzerthaus, Musikverein: Falter event pages or
+    wien-ticket.at.
+  - Christmas markets: wien.info's market overview.
+  Name in the summary only the sources that failed and had no fallback.
 
 ## 4. Publish
 

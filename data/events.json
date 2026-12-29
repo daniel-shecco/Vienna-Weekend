@@ -4,7 +4,7 @@
     "sunday": "2026-12-29"
   },
   "status": "done",
-  "updated": "Tue 29 Dec, 09:20",
+  "updated": "Tue 29 Dec, 09:35",
   "events": [
     {
       "date": "2026-12-29",
@@ -481,6 +481,75 @@
       "price": "Sold out",
       "is_free": false,
       "url": "https://www.technischesmuseum.at/event/technik_macht_ferien"
+    },
+    {
+      "title": "Geschenkverpackungs-Verwertungszentrale (family workshop)",
+      "date": "2026-12-29",
+      "start_time": "10:15",
+      "end_time": "12:15",
+      "venue": "mumok, Museumsplatz 1",
+      "district": "7th district, Neubau",
+      "description": "Build sculptures from used gift wrapping; again 14:00–16:00. Book in the mumok webshop; kids up to 14 come with an adult.",
+      "category": "family",
+      "age_range": "Ages 5–14",
+      "price": null,
+      "is_free": false,
+      "url": "https://www.mumok.at/kalender/familienworkshop/gvvz/dez26"
+    },
+    {
+      "title": "Gestalt annehmen (painting and modelling workshop)",
+      "date": "2026-12-29",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "venue": "Leopold Museum, Museumsplatz 1",
+      "district": "7th district, Neubau",
+      "description": "Paint and model figures inspired by Boeckl and Josephsohn; start at 10:30 sharp. Registration required.",
+      "category": "family",
+      "age_range": "Ages 6–12",
+      "price": "€5 per child · adults €9.50",
+      "is_free": false,
+      "url": "https://wienxtra.at/event/9117/"
+    },
+    {
+      "title": "Bastelstation: Geschichten ausFormen (crafts station)",
+      "date": "2026-12-29",
+      "start_time": "14:00",
+      "end_time": "17:00",
+      "venue": "Haus der Geschichte Österreich, Heldenplatz 1 / Neue Burg",
+      "district": "1st district, Innere Stadt",
+      "description": "Drop-in crafts station at the museum.",
+      "category": "family",
+      "age_range": "Ages 6+",
+      "price": null,
+      "is_free": false,
+      "url": "https://www.falter.at/event/1100784/bastelstation-geschichten-ausformen"
+    },
+    {
+      "title": "Spiele-Erfinde-Werkstatt (invent your own board game)",
+      "date": "2026-12-29",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "venue": "WIENXTRA-Spielebox, Albertgasse 35",
+      "district": "8th district, Josefstadt",
+      "description": "Board-game design workshop for kids only.",
+      "category": "family",
+      "age_range": "Ages 8–13",
+      "price": "Sold out",
+      "is_free": false,
+      "url": "https://wienxtra.at/event/8641/"
+    },
+    {
+      "title": "Move it! (Belvedere family workshop)",
+      "date": "2026-12-29",
+      "start_time": "10:30",
+      "venue": "Unteres Belvedere, Prinz-Eugen-Straße 27",
+      "district": "3rd district, Landstraße",
+      "description": "Family workshop at the Belvedere.",
+      "category": "family",
+      "age_range": "Age not stated",
+      "price": null,
+      "is_free": false,
+      "url": "https://www.falter.at/event/1096843/fuer-familien-move-it"
     }
   ]
 }
